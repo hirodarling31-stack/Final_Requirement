@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ITEC 23 Digital Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#020617;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.bg-glow1,
+.bg-glow2{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(140px);
+    z-index:-1;
+}
+
+.bg-glow1{
+    width:450px;
+    height:450px;
+    background:#0ea5e9;
+    top:-100px;
+    left:-100px;
+    opacity:0.18;
+}
+
+.bg-glow2{
+    width:450px;
+    height:450px;
+    background:#7c3aed;
+    bottom:-100px;
+    right:-100px;
+    opacity:0.18;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+    backdrop-filter:blur(18px);
+    background:rgba(2,6,23,0.7);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.nav-container{
+    width:90%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+}
+
+.logo{
+    font-size:1.5rem;
+    font-weight:700;
+    color:#38bdf8;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:22px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+    font-size:0.95rem;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px;
+    position:relative;
+    overflow:hidden;
+
+    background:
+    linear-gradient(rgba(2,6,23,0.82), rgba(2,6,23,0.95)),
+    url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1800&auto=format&fit=crop') center/cover;
+}
+
+.hero-content{
+    max-width:950px;
+    animation:fadeUp 1.3s ease;
+}
+
+.hero h1{
+    font-size:5rem;
+    color:#38bdf8;
+    margin-bottom:18px;
+    font-weight:800;
+}
+
+.hero h2{
+    font-size:1.6rem;
+    font-weight:500;
+    margin-bottom:25px;
+}
+
+.hero p{
+    color:#cbd5e1;
+    line-height:2;
+    font-size:1.08rem;
+    margin-bottom:35px;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:15px 35px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.btn-primary{
+    background:linear-gradient(45deg,#0ea5e9,#38bdf8);
+    color:#020617;
+}
+
+.btn-outline{
+    border:2px solid #38bdf8;
+    color:#38bdf8;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+/* SECTION */
+
+section{
+    padding:110px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.8rem;
+    margin-bottom:18px;
+    color:#38bdf8;
+}
+
+.section-sub{
+    text-align:center;
+    color:#cbd5e1;
+    margin-bottom:55px;
+    line-height:1.8;
+}
+
+/* CARDS */
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:24px;
+    padding:38px;
+    margin-bottom:35px;
+    backdrop-filter:blur(14px);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 18px 45px rgba(0,0,0,0.45);
+}
+
+.card h3{
+    color:#38bdf8;
+    margin-bottom:18px;
+    font-size:1.5rem;
+}
+
+.card p{
+    line-height:2;
+    color:#e2e8f0;
+}
+
+/* CONTENT GRID */
+
+.grid-2{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+/* TOC */
+
+.toc-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:22px;
+}
+
+.toc-item{
+    background:rgba(255,255,255,0.05);
+    border-radius:22px;
+    padding:35px;
+    text-align:center;
+    transition:0.4s;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.toc-item:hover{
+    background:#0ea5e9;
+    color:#020617;
+    transform:translateY(-8px) scale(1.03);
+}
+
+.toc-item i{
+    font-size:2rem;
+    margin-bottom:15px;
+}
+
+/* IMAGES */
+
+.image-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+.image-grid img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    border-radius:18px;
+    transition:0.5s;
+}
+
+.image-grid img:hover{
+    transform:scale(1.04);
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+.stat-box{
+    padding:28px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.stat-box h2{
+    color:#38bdf8;
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+/* QUOTE */
+
+.quote{
+    margin-top:35px;
+    padding:30px;
+    border-left:5px solid #38bdf8;
+    background:rgba(255,255,255,0.04);
+    border-radius:18px;
+    font-style:italic;
+    color:#cbd5e1;
+    line-height:1.9;
+}
+
+/* ACCORDION */
+
+.accordion{
+    margin-top:20px;
+}
+
+.accordion-item{
+    margin-bottom:18px;
+    border-radius:18px;
+    overflow:hidden;
+    background:rgba(255,255,255,0.05);
+}
+
+.accordion-header{
+    padding:20px;
+    cursor:pointer;
+    font-weight:600;
+    background:rgba(255,255,255,0.04);
+    transition:0.3s;
+}
+
+.accordion-header:hover{
+    background:#0ea5e9;
+    color:#020617;
+}
+
+.accordion-content{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 0.4s ease;
+    padding:0 20px;
+}
+
+.accordion-content p{
+    padding:20px 0;
+}
+
+/* TIMELINE */
+
+.timeline{
+    position:relative;
+    padding-left:35px;
+}
+
+.timeline::before{
+    content:'';
+    position:absolute;
+    left:10px;
+    top:0;
+    width:4px;
+    height:100%;
+    background:#38bdf8;
+}
+
+.timeline-item{
+    position:relative;
+    margin-bottom:40px;
+}
+
+.timeline-item::before{
+    content:'';
+    position:absolute;
+    left:-33px;
+    top:15px;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:#38bdf8;
+    box-shadow:0 0 18px #38bdf8;
+}
+
+/* PLEDGE */
+
+.pledge-list{
+    margin-top:25px;
+}
+
+.pledge-list li{
+    margin-bottom:18px;
+    line-height:1.9;
+}
+
+/* FOOTER */
+
+footer{
+    background:#01040f;
+    text-align:center;
+    padding:40px;
+    color:#94a3b8;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .hero h2{
+        font-size:1.2rem;
+    }
+
+    nav ul{
+        gap:12px;
+        font-size:0.8rem;
+    }
+
+    section{
+        padding:90px 7%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow1"></div>
+<div class="bg-glow2"></div>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="nav-container">
+
+        <div class="logo">
+            <i class="fa-solid fa-laptop-code"></i> ITEC 23
+        </div>
+
+        <ul>
+            <li><a href="#toc">Contents</a></li>
+            <li><a href="#intro">Introduction</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+            <li><a href="#case">Case Study</a></li>
+            <li><a href="#pledge">Pledge</a></li>
+        </ul>
+
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Digital Portfolio</h1>
+
+        <h2>
+            Social and Professional Issues in Information Technology
+        </h2>
+
+        <p>
+            This portfolio explores ethical responsibilities, cybersecurity,
+            digital privacy, online behavior, and professional integrity in
+            Information Technology. It reflects the lessons, realizations,
+            and ethical principles that I learned throughout the course and
+            how these ideas will guide me as a future IT professional.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#toc" class="btn btn-primary">
+                Explore Portfolio
+            </a>
+
+            <a href="#case" class="btn btn-outline">
+                View Case Study
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TABLE OF CONTENTS -->
+
+<section id="toc">
+
+    <h2 class="section-title">Table of Contents</h2>
+
+    <p class="section-sub">
+        Each section highlights important concepts and ethical issues
+        discussed in ITEC 23.
+    </p>
+
+    <div class="toc-grid">
+
+        <div class="toc-item">
+            <i class="fa-solid fa-circle-info"></i>
+            <h3>Introduction</h3>
+        </div>
+
+        <div class="toc-item">
+            <i class="fa-solid fa-bullseye"></i>
+            <h3>Objectives</h3>
+        </div>
+
+        <div class="toc-item">
+            <i class="fa-solid fa-book-open"></i>
+            <h3>Reflection</h3>
+        </div>
+
+        <div class="toc-item">
+            <i class="fa-solid fa-user-secret"></i>
+            <h3>Case Study</h3>
+        </div>
+
+        <div class="toc-item">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <h3>Ethics Pledge</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section id="intro">
+
+    <h2 class="section-title">1. Introduction</h2>
+
+    <div class="card">
+
+        <p>
+            ITEC 23 – Social and Professional Issues in Information Technology
+            introduced me to the ethical, legal, and social responsibilities
+            connected to the field of computing and digital systems.
+            As technology becomes more integrated into daily life,
+            IT professionals are expected not only to create systems
+            but also to ensure that these systems are secure,
+            ethical, and beneficial to society.
+        </p>
+
+        <br>
+
+        <p>
+            One topic that greatly captured my attention is cybersecurity
+            and digital privacy. Every day, people share personal information
+            online through websites, social media platforms, and mobile applications.
+            Because of this, protecting data has become one of the most important
+            responsibilities in Information Technology.
+        </p>
+
+        <br>
+
+        <p>
+            I also became interested in online ethics and responsible digital
+            communication. Technology can influence how people think,
+            communicate, and interact with one another. False information,
+            cybercrime, and misuse of digital platforms can cause harm to
+            individuals and communities. Learning about these issues helped
+            me realize that ethical decision-making is essential in every
+            aspect of Information Technology.
+        </p>
+
+        <div class="image-grid">
+
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop">
+
+            <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?q=80&w=1200&auto=format&fit=crop">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OBJECTIVES -->
+
+<section id="objectives">
+
+    <h2 class="section-title">2. Objectives</h2>
+
+    <div class="grid-2">
+
+        <div class="card">
+
+            <h3>Purpose of the Portfolio</h3>
+
+            <p>
+                This portfolio aims to demonstrate my understanding of ethical,
+                social, and professional issues in Information Technology.
+                It also presents my reflections, case study analyses,
+                and ethical principles that I plan to apply in my future career.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>What This Portfolio Demonstrates</h3>
+
+            <p>
+                This digital portfolio highlights critical thinking,
+                ethical awareness, responsible online behavior,
+                and professional accountability. It reflects how
+                technology should be used responsibly to create
+                positive impacts in society.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REFLECTION -->
+
+<section id="reflection">
+
+    <h2 class="section-title">3. Reflection</h2>
+
+    <div class="card">
+
+        <p>
+            Throughout this course, I encountered several ethical dilemmas
+            related to hacking, misinformation, cybercrime,
+            online privacy, and intellectual property.
+            These discussions showed me that technology can be both
+            powerful and dangerous depending on how people use it.
+        </p>
+
+        <br>
+
+        <p>
+            One lesson that strongly influenced me was the importance
+            of protecting personal data and respecting digital rights.
+            Cybersecurity incidents and online harassment cases demonstrated
+            how unethical behavior can negatively affect individuals,
+            businesses, and entire communities.
+        </p>
+
+        <br>
+
+        <p>
+            Learning about ethical theories such as Deontology and Virtue Ethics
+            helped me understand the importance of honesty, accountability,
+            discipline, and empathy in the IT profession.
+            Ethical decision-making should always guide the development
+            and use of technology.
+        </p>
+
+        <br>
+
+        <p>
+            As a future IT professional, I plan to uphold ethical principles
+            in every system and project that I create.
+            I want to contribute to building a safer digital environment
+            by promoting cybersecurity awareness, responsible innovation,
+            and professionalism.
+        </p>
+
+        <div class="quote">
+            “Technology should not only be innovative — it should also be ethical,
+            responsible, and beneficial to society.”
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-box">
+                <h2>90%</h2>
+                <p>of cyberattacks involve human error</p>
+            </div>
+
+            <div class="stat-box">
+                <h2>24/7</h2>
+                <p>importance of cybersecurity awareness</p>
+            </div>
+
+            <div class="stat-box">
+                <h2>100%</h2>
+                <p>ethical responsibility of IT professionals</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CASE STUDY -->
+
+<section id="case">
+
+    <h2 class="section-title">4. Case Study Analysis</h2>
+
+    <p class="section-sub">
+        Cyber Libel and Online Misinformation
+    </p>
+
+    <div class="timeline">
+
+        <!-- 4.1 -->
+
+        <div class="timeline-item">
+
+            <div class="card">
+
+                <h3>4.1 Summary of the Incident</h3>
+
+                <p>
+                    Cyber libel is a serious issue in the digital world where
+                    false or damaging statements are spread online through
+                    social media platforms, websites, or messaging applications.
+                    In many cases, edited screenshots, fake news,
+                    and misleading information are used to attack individuals,
+                    organizations, or public figures.
+                </p>
+
+                <br>
+
+                <p>
+                    Because information spreads rapidly online,
+                    victims of cyber libel often experience damage
+                    to their reputation, emotional distress,
+                    and even professional consequences.
+                    This issue highlights the importance of responsible
+                    digital communication and ethical online behavior.
+                </p>
+
+                <div class="image-grid">
+
+                    <img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?q=80&w=1200&auto=format&fit=crop">
+
+                    <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=1200&auto=format&fit=crop">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 4.2 -->
+
+        <div class="timeline-item">
+
+            <div class="card">
+
+                <h3>4.2 Ethical Issues Involved</h3>
+
+                <div class="accordion">
+
+                    <div class="accordion-item">
+
+                        <div class="accordion-header">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            Misinformation
+                        </div>
+
+                        <div class="accordion-content">
+                            <p>
+                                False information can easily spread online
+                                and influence public opinion.
+                                Many users share content without verifying
+                                if it is accurate or truthful.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="accordion-item">
+
+                        <div class="accordion-header">
+                            <i class="fa-solid fa-user-shield"></i>
+                            Privacy Violations
+                        </div>
+
+                        <div class="accordion-content">
+                            <p>
+                                Some cyber libel incidents involve sharing
+                                private information, screenshots,
+                                or personal conversations without consent.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="accordion-item">
+
+                        <div class="accordion-header">
+                            <i class="fa-solid fa-face-angry"></i>
+                            Online Harassment
+                        </div>
+
+                        <div class="accordion-content">
+                            <p>
+                                Victims may experience bullying,
+                                emotional stress, anxiety,
+                                and public humiliation due to harmful posts.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 4.3 -->
+
+        <div class="timeline-item">
+
+            <div class="card">
+
+                <h3>4.3 Application of Ethical Theories</h3>
+
+                <p>
+                    According to Deontological Ethics,
+                    spreading false information is unethical because
+                    it violates moral duties such as honesty,
+                    respect, and fairness.
+                    Individuals have the responsibility to communicate truthfully
+                    and avoid causing harm to others.
+                </p>
+
+                <br>
+
+                <p>
+                    Virtue Ethics emphasizes the importance of good character.
+                    Responsible digital citizens and IT professionals should
+                    practice honesty, empathy, discipline, and accountability
+                    when using technology and social media platforms.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- 4.4 -->
+
+        <div class="timeline-item">
+
+            <div class="card">
+
+                <h3>4.4 Ethical Solutions and Interventions</h3>
+
+                <p>
+                    Schools, organizations, and communities should strengthen
+                    digital literacy education to teach people how to identify
+                    fake information and practice responsible online behavior.
+                </p>
+
+                <br>
+
+                <p>
+                    Social media companies can improve moderation systems,
+                    reporting tools, and fact-checking mechanisms to reduce
+                    the spread of harmful content.
+                </p>
+
+                <br>
+
+                <p>
+                    Stronger implementation of cybercrime laws and ethical
+                    awareness programs can also help discourage cyber libel
+                    and promote accountability in digital communication.
+                </p>
+
+                <div class="image-grid">
+
+                    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=1200&auto=format&fit=crop">
+
+                    <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?q=80&w=1200&auto=format&fit=crop">
+
+                    <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=1200&auto=format&fit=crop">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PLEDGE -->
+
+<section id="pledge">
+
+    <h2 class="section-title">5. Professional Ethics Pledge</h2>
+
+    <div class="card">
+
+        <p>
+            As a future Information Technology professional,
+            I pledge to use my skills and knowledge responsibly,
+            ethically, and professionally.
+        </p>
+
+        <ul class="pledge-list">
+
+            <li>
+                <strong>Protect Privacy and Security:</strong>
+                I will respect and protect user data and confidentiality.
+            </li>
+
+            <li>
+                <strong>Practice Honesty:</strong>
+                I will avoid unethical actions such as hacking,
+                spreading misinformation, and misuse of technology.
+            </li>
+
+            <li>
+                <strong>Promote Fairness and Respect:</strong>
+                I will treat all users fairly and respectfully
+                in digital environments.
+            </li>
+
+            <li>
+                <strong>Continue Learning:</strong>
+                I will continue improving my technical and ethical knowledge
+                to become a responsible IT professional.
+            </li>
+
+            <li>
+                <strong>Use Technology for Good:</strong>
+                I will use technology to create positive impacts
+                for individuals, organizations, and society.
+            </li>
+
+        </ul>
+
+        <div class="quote">
+            “Ethics is the foundation of responsible innovation.”
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 ITEC 23 Digital Portfolio |
+        Social and Professional Issues in Information Technology
+    </p>
+
+</footer>
+
+<script>
+
+const accordionHeaders = document.querySelectorAll(".accordion-header");
+
+accordionHeaders.forEach(header => {
+
+    header.addEventListener("click", () => {
+
+        const content = header.nextElementSibling;
+
+        if(content.style.maxHeight){
+            content.style.maxHeight = null;
+        } else {
+            content.style.maxHeight = content.scrollHeight + "px";
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
